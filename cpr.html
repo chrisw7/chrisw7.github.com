@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartCPR · Chris Williams</title>
+  <meta name="description" content="Low-cost, lightweight, sensor-enabled CPR training mannequins">
+  <link rel="stylesheet" href="/assets/portfolio/project-page.css">
+</head>
+<body>
+  <header class="mast">
+    <a class="identity" href="/"><strong>Chris Williams</strong><span>Engineering portfolio</span></a>
+    <nav aria-label="Portfolio">
+      <button class="motion" type="button" aria-pressed="true"><span class="verb">Pause</span><span class="word"> motion</span></button>
+      <a href="https://www.linkedin.com/in/cmaw95/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </nav>
+  </header>
+
+  <p class="crumbs"><a href="/#archive">← All projects</a></p>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="kicker">McMaster University</p>
+        <h1>SmartCPR <em>Low-cost, lightweight, sensor-enabled CPR training mannequins</em></h1>
+        <p class="standfirst">Under the direct supervision of the President of the Royal Society of Canada's Academy of Science I <b>designed and patented</b> a low-cost and lightweight prototype CPR mannequin outfitted with real-time objective feedback.</p>
+        <dl class="facts">
+          <div><dt>When</dt><dd>Feb 2017 - May 2017</dd></div>
+          <div><dt>Tools</dt><dd>MATLAB</dd></div>
+        </dl>
+      </div>
+        <figure class="plate hero-figure media">
+          <button class="video" type="button" data-src="https://www.youtube-nocookie.com/embed/lWmUnHOuilY?rel=0&amp;autoplay=1" style="background-image:url('https://i.ytimg.com/vi/lWmUnHOuilY/hqdefault.jpg')"><span>▶ Play video</span></button>
+          <figcaption><b>Left:</b> A video I created showing early prototypes and explaining the motivation for the project.</figcaption>
+        </figure>
+    </section>
+
+    <section class="chapter" id="overview">
+      <header><span class="num">01</span><h2>Overview</h2></header>
+      <div class="body">
+        <div class="prose">
+          <p>As part of McMaster University's ongoing CPR initiative, promotional content for this technology was be translated into a number of languages to make it available to developing countries that stand to benefit the most from accessible CPR training technology.</p>
+          <p>The main challenge associated with using low-cost sensors to provide feedback on the depth and rate of CPR compressions is the inherent drift associated with the signal from inertial sensors like accelerometers, which is only exacerbated by the double-integration required to extract displacements.</p>
+        </div>
+        <figure class="plate">
+          <div class="photo wide"><img src="/images/drift.png" alt="" loading="lazy"></div>
+          <figcaption>The spectral analysis technique used to reconstruct a drift-free displacement signal from an accelerometer is shown above using real compression data (implemented in MATLAB).</figcaption>
+        </figure>
+        <div class="prose">
+          <p>To circumvent this issue, I identified a novel digital signal processing technique in a 2016 PLOS One <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0150139" target="_blank" rel="noopener">publication</a> that takes advantage of the periodic nature of CPR compressions and the fast Fourier transform (<code>fft</code>) algorithm to extract fundamental info from finite segments of sensor data that can be used to reconstruct a drift free signal in near real-time. </p>
+          <p>My implementation of this algorithm for our prototype <b>formed the basis of a companion training <a href="https://play.google.com/store/apps/details?id=com.smartcpr.junaid.smartcpr" target="_blank" rel="noopener">app</a></b> that was developed after my departure.</p>
+          <p>Early trials using the prototype mannequin and software were promising enough to prompt the disclosure of our work to the university patent office. As part of this disclosure process I worked closely with a medical doctor to draft a detailed patent claim &amp; conflict analysis (as well as tentative distribution plans).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="links">
+      <header><span class="num">02</span><h2>Links</h2></header>
+      <div class="body">
+        <div class="docs">
+          <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0150139" target="_blank" rel="noopener"><span class="lbl"><em>Reference Paper</em>: Feedback on the Rate and Depth of Chest Compressions during CPR Using Only Accelerometers</span> <span>PLOS One ↗</span></a>
+          <a href="https://github.com/chrisw7/SMART-Moyo" target="_blank" rel="noopener"><span class="lbl">Project Repository on GitHub</span> <span>GitHub ↗</span></a>
+          <a href="https://play.google.com/store/apps/details?id=com.smartcpr.junaid.smartcpr" target="_blank" rel="noopener"><span class="lbl">Companion App (under development)</span> <span>Google Play ↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a href="/graphene"><small>← Previous</small><strong>Graphene Membranes</strong></a>
+      <a href="/mems"><small>Next</small><strong>Microfab MEMS Actuators →</strong></a>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <a href="mailto:chris.w.2@live.com" title="Email Chris Williams">Chris Williams</a>
+    <span lang="el" title="Beautiful things take effort">Τὰ καλὰ κόποις κτῶνται</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="/assets/portfolio/project-page.js"></script>
+</body>
+</html>

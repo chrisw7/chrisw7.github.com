@@ -6,7 +6,8 @@ email: chris.w.2@live.com
 
 collections:
    projects:
-      output: true
+      # The redesigned static HTML pages now serve the original project URLs.
+      output: false
       permalink: /:path
 
 plugins:

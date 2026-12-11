@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microfab MEMS Actuators · Chris Williams</title>
+  <meta name="description" content="Designing, fabricating and testing electrostatic and electrothermal MEMS actuators. NE 454B and NE 455B, University of Waterloo.">
+  <link rel="stylesheet" href="/assets/portfolio/project-page.css">
+  <style>
+    #stack { aspect-ratio: 16 / 7; }
+    #pullin { aspect-ratio: 16 / 7; }
+    #iv { aspect-ratio: 16 / 7; }
+    @media (max-width: 599px) { #stack { aspect-ratio: 4 / 3; } #pullin { aspect-ratio: 3 / 4; } #iv { aspect-ratio: 4 / 3; } }
+    .steps { display: flex; justify-content: space-between; font: 10px var(--mono); color: var(--muted); margin: 2px 0 0; padding: 0; list-style: none; }
+    .steps li { flex: 1; text-align: center; cursor: pointer; padding: 4px 0; }
+    .steps li[aria-current="true"] { color: var(--copper); }
+    .marks { display: flex; gap: 8px; }
+    .marks button { font: 11px var(--mono); color: var(--soft); background: none; border: 1px solid var(--rule); border-radius: 3px; padding: 5px 9px; cursor: pointer; }
+    .marks button:hover { color: var(--copper); border-color: var(--copper); }
+    .photo.small img { max-height: 200px; }
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <a class="identity" href="/"><strong>Chris Williams</strong><span>Engineering portfolio</span></a>
+    <nav aria-label="Portfolio">
+      <button class="motion" type="button" aria-pressed="true"><span class="verb">Pause</span><span class="word"> motion</span></button>
+      <a href="https://www.linkedin.com/in/cmaw95/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </nav>
+  </header>
+
+  <p class="crumbs"><a href="/#archive">← All projects</a></p>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="kicker">University of Waterloo</p>
+        <h1>Microfab MEMS Actuators <em>Surface micromachined electrostatic/electrothermal MEMS actuators</em></h1>
+        <p class="standfirst">After designing, modeling, and simulating the behavior of electrostatic and electrothermal actuators of our own design in NE 454B, the objective of NE 455B was to implement and test these designs using the same surface micromachining techniques introduced to us in NE454B (using the appropriate equipment in the Nanotechnology Engineering Cleanroom and Metrology Suite).</p>
+        <dl class="facts">
+          <div><dt>When</dt><dd>Sep 2017 - Apr 2018</dd></div>
+          <div><dt>Courses</dt><dd>NE 454B · NE 455B</dd></div>
+          <div><dt>Pull-down</dt><dd><b>30 V</b> measured vs 4.47 V modelled</dd></div>
+        </dl>
+      </div>
+      <figure class="plate hero-figure">
+        <div class="plate-head"><h3>Electrothermal actuator</h3><span class="tag">schematic</span></div>
+        <canvas id="chevron" role="img" aria-label="Four pairs of angled beams push a central shaft along a vernier scale when they heat and expand."></canvas>
+        <div class="controls"><span class="seg" id="modeSeg"><button type="button" data-value="rest">At rest</button><button type="button" data-value="sim">COMSOL</button><button type="button" data-value="lab">Probe station</button></span></div>
+        <dl class="readouts">
+          <div><dt>Applied</dt><dd id="hV">0 V</dd></div>
+          <div class="warm"><dt>Shaft shift</dt><dd id="hX">0 µm</dd></div>
+          <div><dt>Current</dt><dd id="hI">—</dd></div>
+        </dl>
+      </figure>
+    </section>
+
+    <section class="chapter" id="design">
+      <header><span class="num">01</span><h2>Design</h2></header>
+      <div class="body">
+        <div class="prose">
+          <p>In the case of the electrostatic actuator, applying a voltage to the upper (suspended) plate of the capacitor results in attractive forces that cause the free plate to deflect towards the fixed plate.</p>
+          <p>For the electrothermal actuator, heat coming from the flow of current at the electrical contacts causes thermal expansion in the high aspect ratio beams, which in turn causes a deflection in the central shaft.</p>
+        </div>
+        <div class="pair">
+          <figure class="plate">
+            <div class="plate-head"><h3>Electrostatic</h3><span class="tag">COMSOL geometry</span></div>
+            <div class="photo small"><img src="/images/mems-comsol.png" alt="COMSOL model of a square plate suspended by four beams." width="310" height="150"></div>
+          </figure>
+          <figure class="plate">
+            <div class="plate-head"><h3>Electrothermal</h3><span class="tag">COMSOL · 0.3 V</span></div>
+            <div class="photo small"><img src="/images/mems2.png" alt="Simulated surface temperature of the chevron actuator, hottest along the angled beams." width="213" height="179"></div>
+            <figcaption>Simulated surface temps for electrothermal actuator</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="fabrication">
+      <header><span class="num">02</span><h2>Fabrication</h2></header>
+      <div class="body">
+        <figure class="plate">
+          <div class="plate-head"><h3>Process stack</h3><span class="tag">electrostatic cross-section</span></div>
+          <canvas id="stack" role="img" aria-label="Cross-section of the electrostatic actuator built up one layer at a time."></canvas>
+          <div class="range"><input id="step" type="range" min="1" max="6" step="1" value="6" aria-label="Fabrication step"><output id="stepOut">6 / 6</output></div>
+          <ol class="steps" id="stepNames"><li>Glass</li><li>Cr</li><li>SiN</li><li>Resist</li><li>Al</li><li>Release</li></ol>
+          <dl class="readouts">
+            <div class="warm"><dt id="lName">Layer</dt><dd id="lMeas">—</dd></div>
+            <div><dt>Designed</dt><dd id="lSim">—</dd></div>
+            <div><dt>Method</dt><dd id="lHow" style="font-size:16px">—</dd></div>
+          </dl>
+        </figure>
+        <div class="pair">
+          <figure class="plate">
+            <div class="plate-head"><h3>Patterned wafer</h3><span class="tag">NE 455B</span></div>
+            <div class="photo small"><img src="/images/mems.png" alt="Microfab wafer after patterning &amp; etching"></div>
+            <figcaption>Microfab wafer after patterning &amp; etching</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="testing">
+      <header><span class="num">03</span><h2>Testing</h2></header>
+      <div class="body">
+        <div class="prose">
+          <p>Upon completing the fabrication of these devices, the behavior and electrical characteristics of the devices were tested and compared to the values predicted by the models and corresponding simulations</p>
+        </div>
+        <figure class="plate">
+          <div class="plate-head"><h3>Pull-down</h3><span class="tag">model vs. device</span></div>
+          <canvas id="pullin" role="img" aria-label="Two cross-sections share one voltage. The modelled plate deflects and pulls in at 4.47 volts; the measured plate stays flat until 30 volts."></canvas>
+          <div class="controls">
+            <div class="range"><input id="volt" type="range" min="0" max="35" step="0.1" value="0" aria-label="Applied voltage"><output id="voltOut">0.0 V</output></div>
+            <div class="marks"><button type="button" data-v="4.4">4.4 V</button><button type="button" data-v="4.5">4.5 V</button><button type="button" data-v="30">30 V</button></div>
+          </div>
+          <dl class="readouts">
+            <div><dt>Modelled capacitance</dt><dd id="cModel">—</dd></div>
+            <div class="warm"><dt>Measured capacitance</dt><dd id="cMeas">—</dd></div>
+          </dl>
+        </figure>
+        <figure class="plate">
+          <div class="plate-head"><h3>Electrothermal current</h3><span class="tag">probe station · 16 points</span></div>
+          <canvas id="iv" role="img" aria-label="Measured current rises almost linearly from 33 milliamps at 0.1 volts to 368 milliamps at 1.6 volts."></canvas>
+          <figcaption>Hover or tap a point for its reading.</figcaption>
+        </figure>
+        <div class="docs">
+          <a href="https://drive.google.com/file/d/1hpBYdqkcSY4YI5j8JSYS9zaJWSoEmoq2/view?usp=sharing" target="_blank" rel="noopener"><span class="lbl">Final Report: Simulation, Design, & Mask Layout (NE 454B)</span> <span>Drive ↗</span></a>
+          <a href="https://drive.google.com/file/d/1trSlCzs4N6U5Git5GH5y-ioEEWotoaBc/view?usp=sharing" target="_blank" rel="noopener"><span class="lbl">Final Report: Fabrication & Testing (NE 455B)</span> <span>Drive ↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a href="/cpr"><small>← Previous</small><strong>SmartCPR</strong></a>
+      <a href="/ML"><small>Next</small><strong>Machine Learning (Stanford University) →</strong></a>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <a href="mailto:chris.w.2@live.com" title="Email Chris Williams">Chris Williams</a>
+    <span lang="el" title="Beautiful things take effort">Τὰ καλὰ κόποις κτῶνται</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="/assets/portfolio/project-page.js"></script>
+  <script>
+  (() => {
+    const { glyph, scene, segmented, clamp } = window.ProjectPage;
+    const $ = s => document.querySelector(s);
+    const ease = x => x * x * (3 - 2 * x);
+
+    // Hero: the timeline's glyph chevron actuator, now with a vernier scale.
+    const modes = { rest: { v: '0 V', x: 0, i: '—' }, sim: { v: '0.17 V', x: 10, i: '—' }, lab: { v: '1.6 V', x: 0, i: '0.368 A' } };
+    let mode = 'sim', shown = 0, heat = 1, lastT = null;
+    const UNIT = .9; // drawing units per micrometre of shaft travel
+    const hero = scene($('#chevron'), (g, w, h, t) => {
+      const target = modes[mode].x, hot = mode === 'sim' ? 1 : mode === 'lab' ? .35 : 0;
+      const dt = lastT === null ? 1 : Math.min(.1, Math.abs(t - lastT)); lastT = t;
+      const k = window.ProjectPage.isPlaying() ? clamp(dt * 3) : 1;
+      shown += (target - shown) * k; heat += (hot - heat) * k;
+      if (Math.abs(target - shown) > .02 || Math.abs(hot - heat) > .01) hero.invalidate();
+      const s = Math.min(w / 230, h / 120); g.translate(w / 2, h / 2 + 12 * s); g.scale(s, s);
+      glyph.font(g, 5.2);
+      const shift = shown * UNIT;
+      const beam = heat > .6 ? glyph.heat : heat > .2 ? glyph.foil : glyph.ink;
+      for (const d of [-1, 1]) {
+        for (let j = 0; j < 4; j++) { const y = -22 + j * 12; glyph.stroke(g, t, d * 89, y, d * 9, y - 10 - shift, 1.8, beam, .8 * j); }
+        glyph.stroke(g, t, d * 94, -30, d * 94, 22, 4.6, glyph.ink, 0);
+      }
+      glyph.stroke(g, t, 0, -40 - shift, 0, 22 - shift, 5.0, glyph.ink, 0);
+      glyph.stroke(g, t, -7, -44 - shift, 7, -44 - shift, 2.0, glyph.foil, 0);
+      // Chromium vernier above the shaft: a tick every 2 µm, labelled every 10.
+      g.font = '4.6px Consolas, monospace';
+      for (let um = 0; um <= 20; um += 2) {
+        const y = -46 - um * UNIT, major = um % 10 === 0;
+        g.fillStyle = major ? '#c4a982' : '#74817a'; g.textAlign = 'left'; g.fillText(major ? '—' : '-', 12, y);
+        if (major && um >= 0) { g.fillStyle = '#a99c90'; g.fillText(um + ' µm', 19, y); }
+      }
+      g.fillStyle = '#f2ad79'; g.textAlign = 'right'; g.fillText('▸', 10, -46 - shift);
+      g.textAlign = 'center'; g.fillStyle = '#a99c90'; g.fillText('anchor', -94, 30); g.fillText('anchor', 94, 30);
+    });
+    segmented($('#modeSeg'), v => { mode = v; $('#hV').textContent = modes[v].v; $('#hX').innerHTML = modes[v].x + ' <small>µm</small>'; $('#hI').textContent = modes[v].i; hero.invalidate(); })('sim');
+
+    // 02 · Process stack, built one layer at a time.
+    const layers = [
+      ['Glass substrate', '—', '—', 'RCA clean'],
+      ['Chromium', '350 nm', '300 nm', 'DC sputtering'],
+      ['Silicon nitride', '250 nm', '300 nm', 'PECVD'],
+      ['Sacrificial resist', '2 µm', '3 µm', 'Spin and pattern'],
+      ['Aluminium', '700 nm', '1.3 µm', 'DC sputtering'],
+      ['Release', 'gap 2 µm', 'gap 3 µm', 'O₂ reactive ion etch']];
+    let step = 6;
+    const stack = scene($('#stack'), (g, w, h, t) => {
+      const s = Math.min(w / 240, h / 100); g.translate(w / 2 - 8 * s, h * .47); g.scale(s, s); glyph.font(g, 4.4);
+      const pal = { glass: glyph.blue, cr: glyph.ink, sin: ['#4b5a4d', '#5f735f', '#7e9a7c', '#a6c3a0', '#cfe3c8'], pr: ['#5b3d4f', '#7a5068', '#9e6a88', '#c48fae', '#e7c1d6'], al: glyph.foil };
+      const tag = (txt, x, y, on) => { g.font = '5px Consolas, monospace'; g.textAlign = 'left'; g.fillStyle = on ? '#f2ad79' : '#a99c90'; g.fillText(txt, x, y); g.font = '4.4px Consolas, monospace'; g.textAlign = 'center'; };
+      g.globalAlpha = .7; glyph.block(g, t, -100, 22, 190, 14, pal.glass, 0); g.globalAlpha = 1; tag('glass', 96, 29, step === 1);
+      if (step >= 2) { glyph.block(g, t, -55, 17, 110, 5, pal.cr, 1); tag('Cr', 96, 19.5, step === 2); }
+      if (step >= 3) { glyph.block(g, t, -55, 12, 110, 5, pal.sin, 2); tag('SiN', 96, 13.5, step === 3); }
+      if (step >= 4 && step < 6) { glyph.block(g, t, -70, -6, 140, 18, pal.pr, 3); tag('resist', 96, 3, step === 4); }
+      if (step >= 5) {
+        const sag = step === 6 ? 1.4 * Math.sin(t * .8) : 0;
+        glyph.block(g, t, -70, -12 + sag, 140, 6, pal.al, 4);
+        glyph.block(g, t, -84, -12, 14, 34, pal.al, 5); glyph.block(g, t, 70, -12, 14, 34, pal.al, 6);
+        tag('Al', 96, -9, step === 5);
+        if (step === 6) tag('air gap', 96, 3, true);
+      }
+    });
+    function setStep(n) {
+      step = n; $('#step').value = n; $('#stepOut').textContent = n + ' / 6';
+      const [name, meas, sim, how] = layers[n - 1];
+      $('#lName').textContent = name; $('#lMeas').textContent = meas; $('#lSim').textContent = sim; $('#lHow').textContent = how;
+      [...$('#stepNames').children].forEach((li, i) => li.setAttribute('aria-current', String(i === n - 1)));
+      stack.invalidate();
+    }
+    $('#step').addEventListener('input', e => setStep(+e.target.value));
+    [...$('#stepNames').children].forEach((li, i) => li.addEventListener('click', () => setStep(i + 1)));
+    setStep(6);
+
+    // 03 · Pull-down: lumped model (designed 3 µm gap) against the measured device.
+    const eps = 8.854e-12, A = 250e-6 * 250e-6, gap = 3e-6, Vp = 4.467, k = 27 * eps * A * Vp * Vp / (8 * gap ** 3);
+    const vOf = x => Math.sqrt(2 * k * x * (gap - x) ** 2 / (eps * A));
+    function deflection(V) { if (V >= Vp) return gap; let lo = 0, hi = gap / 3; for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; vOf(mid) < V ? lo = mid : hi = mid; } return lo; }
+    let V = 0;
+    const pull = scene($('#pullin'), (g, w, h, t) => {
+      const narrow = w < 560, s = narrow ? Math.min(w / 120, h / 150) : Math.min(w / 250, h / 92);
+      g.translate(w / 2, h / 2); g.scale(s, s); glyph.font(g, 4.4);
+      const panels = narrow ? [[0, -36, 'Lumped model', 'model'], [0, 40, 'Measured device', 'device']] : [[-62, 4, 'Lumped model', 'model'], [62, 4, 'Measured device', 'device']];
+      for (const [cx, cy, label, kind] of panels) {
+        g.save(); g.translate(cx, cy);
+        let down = 0, broken = false;
+        if (kind === 'model') down = deflection(V) / gap; else if (V >= 30) { down = 1; broken = true; }
+        glyph.block(g, t, -52, 14, 104, 6, glyph.ink, 1);
+        glyph.block(g, t, -40, 10, 80, 4, ['#4b5a4d', '#5f735f', '#7e9a7c', '#a6c3a0', '#cfe3c8'], 2);
+        const pts = []; const depth = down * 20;
+        for (let x = -48; x <= 48.1; x += 4) { const u = x / 48; pts.push([x, -10 + depth * (down >= 1 ? 1 : (1 - u * u))]); }
+        glyph.path(g, t, pts, 1.6, broken ? glyph.heat : glyph.foil, 0);
+        glyph.stroke(g, t, -50, -10, -50, 14, 1.2, glyph.ink, 0); glyph.stroke(g, t, 50, -10, 50, 14, 1.2, glyph.ink, 0);
+        if (broken) { g.font = '7px Consolas, monospace'; g.fillStyle = '#f2ad79'; for (let i = 0; i < 6; i++) g.fillText('*', -30 + i * 12 + 3 * Math.sin(t * 7 + i), 8 + 2 * Math.cos(t * 9 + i)); }
+        g.font = '5.4px Consolas, monospace'; g.fillStyle = kind === 'device' ? '#f2ad79' : '#d5cdc2'; g.textAlign = 'center'; g.fillText(label, 0, -24);
+        g.font = '4.6px Consolas, monospace'; g.fillStyle = '#a99c90';
+        g.fillText(kind === 'model' ? (V >= Vp ? 'pulled in at 4.47 V' : 'gap closes smoothly') : broken ? 'snapped down · nitride broke through' : 'no change in gap', 0, 28);
+        g.restore();
+      }
+    });
+    function setV(v) {
+      V = v; $('#volt').value = v; $('#voltOut').textContent = v.toFixed(1) + ' V';
+      const x = deflection(v), cm = v >= Vp ? 13.83 : eps * A / (gap - x) * 1e12;
+      $('#cModel').innerHTML = (cm >= 1 ? cm.toFixed(1) : cm.toFixed(3)) + ' <small>pF</small>';
+      $('#cMeas').innerHTML = v >= 30 ? 'shorted <small>meter saturated</small>' : '0.286 <small>pF</small>';
+      pull.invalidate();
+    }
+    $('#volt').addEventListener('input', e => setV(+e.target.value));
+    document.querySelectorAll('.marks button').forEach(b => b.addEventListener('click', () => setV(+b.dataset.v)));
+    setV(0);
+
+    // 03 · Electrothermal IV, every measured point.
+    const iv = [[.1, .033], [.2, .061], [.3, .089], [.4, .116], [.5, .142], [.6, .168], [.7, .19], [.8, .213], [.9, .248], [1, .261], [1.1, .292], [1.2, .314], [1.3, .326], [1.4, .34], [1.5, .352], [1.6, .368]];
+    let pick = 15, ivGeom = null;
+    const ivScene = scene($('#iv'), (g, w, h, t) => {
+      const L = 46, B = 30, T = 12, Rr = 14, x = v => L + v / 1.8 * (w - L - Rr), y = i => h - B - i / .4 * (h - B - T);
+      ivGeom = { x, y };
+      g.font = '10px Consolas, monospace'; g.textBaseline = 'middle';
+      for (let v = 0; v <= 1.81; v += .3) { g.textAlign = 'center'; g.fillStyle = '#a99c90'; g.fillText(v.toFixed(1), x(v), h - B + 14); g.fillStyle = 'rgba(141,120,105,.35)'; for (let yy = T; yy < h - B; yy += 6) g.fillText('·', x(v), yy); }
+      for (let i = 0; i <= .401; i += .1) { g.textAlign = 'right'; g.fillStyle = '#a99c90'; g.fillText(i.toFixed(1), L - 8, y(i)); }
+      g.textAlign = 'center'; g.fillText('Voltage (V)', L + (w - L) / 2, h - 4);
+      g.save(); g.translate(10, T + (h - B - T) / 2); g.rotate(-Math.PI / 2); g.fillText('Current (A)', 0, 0); g.restore();
+      g.font = '5px Consolas, monospace';
+      glyph.path(g, t, [[x(0), y(0)], ...iv.map(([v, i]) => [x(v), y(i)])], 0, glyph.ink, 0);
+      iv.forEach(([v, i], n) => { g.font = (n === pick ? 16 : 12) + 'px Consolas, monospace'; g.fillStyle = n === pick ? '#f2ad79' : '#c4a982'; g.globalAlpha = n === pick ? 1 : .75 + .25 * Math.sin(t * 1.5 + n); g.fillText('+', x(v), y(i)); });
+      g.globalAlpha = 1;
+      const [pv, pi] = iv[pick]; g.font = '11px Consolas, monospace'; g.fillStyle = '#f2ad79'; g.textAlign = pv > 1.2 ? 'right' : 'left';
+      g.fillText(`${pv.toFixed(1)} V · ${(pi * 1000).toFixed(0)} mA`, x(pv) + (pv > 1.2 ? -12 : 12), y(pi) - 12);
+    });
+    function near(e) { if (!ivGeom) return; const r = e.currentTarget.getBoundingClientRect(), mx = e.clientX - r.left; let best = 0, bd = 1e9; iv.forEach(([v], n) => { const d = Math.abs(ivGeom.x(v) - mx); if (d < bd) { bd = d; best = n; } }); if (best !== pick) { pick = best; ivScene.invalidate(); } }
+    $('#iv').addEventListener('pointermove', near); $('#iv').addEventListener('click', near);
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trial by Classifier · Chris Williams</title>
+  <meta name="description" content="Predicting Reddit verdicts with logistic regression, support vector machines and naive Bayes. ELEC 872, Queen’s University.">
+  <link rel="stylesheet" href="/assets/portfolio/project-page.css">
+  <style>
+    /* Verdict split */
+    .split { position: relative; height: 58px; margin-top: 6px; }
+    .split .seg-bar { position: absolute; top: 18px; height: 22px; transition: left .7s cubic-bezier(.6,0,.2,1), width .7s; display: flex; align-items: center; justify-content: center; font: 11px var(--mono); color: var(--bg); white-space: nowrap; }
+    .split .seg-bar small { position: absolute; top: -18px; left: 0; font: 9px var(--mono); color: var(--muted); }
+    .split .seg-bar:nth-child(4) small { left:auto; right:0; }
+    .split .group { position: absolute; top: 46px; height: 12px; border: 1px solid var(--rule); border-top: 0; transition: opacity .4s .3s; opacity: 0; font: 10px var(--mono); color: var(--soft); }
+    .split .group span { position: absolute; top: 12px; left: 0; white-space: nowrap; }
+    .split.merged .group { opacity: 1; }
+    .split.merged { margin-bottom: 18px; }
+    @media (prefers-reduced-motion: reduce) { .split .seg-bar, .split .group { transition: none; } }
+
+    /* tf–idf table */
+    .matrix { width: 100%; border-collapse: collapse; font: 13px var(--mono); margin-top: 6px; }
+    .matrix th, .matrix td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+    .matrix th { font-weight: 400; color: var(--muted); font-size: 11px; }
+    .matrix th:first-child, .matrix td:first-child { text-align: left; color: var(--soft); }
+    .matrix td { color: var(--fg); transition: color .3s, opacity .3s; }
+    .matrix td.zero { color: var(--muted); opacity: .55; }
+    .matrix td.hot { color: var(--copper); }
+    .matrix-wrap { overflow-x: auto; }
+    .formula { font: italic 15px var(--serif); color: var(--soft); margin: 10px 0 0; }
+
+    /* Bench legend */
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 11px var(--mono); color: var(--muted); margin-top: 6px; }
+    .legend b { font-weight: 400; margin-right: 5px; }
+    #bench { aspect-ratio: 16 / 7.5; cursor: crosshair; }
+    @media (max-width: 599px) { #bench { aspect-ratio: 4 / 3.4; } }
+    #words { height: 300px; }
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <a class="identity" href="/"><strong>Chris Williams</strong><span>Engineering portfolio</span></a>
+    <nav aria-label="Portfolio">
+      <button class="motion" type="button" aria-pressed="true"><span class="verb">Pause</span><span class="word"> motion</span></button>
+      <a href="https://www.linkedin.com/in/cmaw95/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </nav>
+  </header>
+
+  <p class="crumbs"><a href="/#archive">← All projects</a></p>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="kicker">Queen’s · ELEC 872 · Winter 2020</p>
+        <h1>Trial by Classifier <em>Predicting Reddit verdicts with logistic regression.</em></h1>
+        <p class="standfirst">Can the wording of a post predict how strangers will judge it? I trained three classifiers on about 28,000 r/AITA posts. The best reached 74% accuracy, one point above guessing “innocent” every time.</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Solo project</dd></div>
+          <div><dt>Data</dt><dd>27,902 posts, 2018–19</dd></div>
+          <div><dt>Tools</dt><dd>Python · scikit-learn · BigQuery</dd></div>
+          <div><dt>Best result</dt><dd><b>74.0%</b> vs 73% baseline</dd></div>
+        </dl>
+      </div>
+      <figure class="plate hero-figure">
+        <div class="plate-head"><h3>Logistic regression</h3><span class="tag">schematic</span></div>
+        <canvas id="sigmoid" role="img" aria-label="A logistic curve maps a weighted sum of word features to the probability of a guilty verdict, with a decision threshold at one half."></canvas>
+        <figcaption>Weighted word features in, probability of <b>guilty</b> out.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter" id="question">
+      <header><span class="num">01</span><h2>The question</h2></header>
+      <div class="body">
+        <div class="prose">
+          <p>On r/AITA, people describe a conflict and ask whether they were in the wrong. After 18 hours, the top-voted comment decides one of four verdicts. That gives thousands of labelled “trials” a year, so I asked whether a model could reach the same verdict from the text alone.</p>
+          <p>I merged the four verdicts into two classes. <strong>Guilty</strong> covers YTA and ESH; <strong>innocent</strong> covers NTA and NAH.</p>
+        </div>
+        <figure class="plate">
+          <div class="plate-head"><h3>Verdicts</h3><span class="tag">posts with ≥ 50 votes</span></div>
+          <div class="controls"><div class="seg" id="mergeSeg"><button type="button" data-value="four" aria-pressed="true">Four verdicts</button><button type="button" data-value="two" aria-pressed="false">Two classes</button></div></div>
+          <div class="split" id="split" role="img" aria-label="NTA 66 percent, YTA 20 percent, NAH 10 percent, ESH 5 percent."></div>
+          <figcaption>NTA not the a–hole · YTA you’re the a–hole · NAH no a–holes here · ESH everyone sucks here</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="data">
+      <header><span class="num">02</span><h2>The data</h2></header>
+      <div class="body">
+        <div class="prose">
+          <p>Reddit’s API caps listings at 1,000 posts, so I queried the public Pushshift archive in Google BigQuery for every r/AITA submission from 2018 and 2019. Keeping posts with at least 50 votes left about 30,000 “fair trials”.</p>
+          <p>Cleaning stripped HTML entities, URLs and punctuation, lowercased the text and removed the “AITA for” prefix from titles. Each post averaged 13 words of title and 350 of body.</p>
+          <p>The vocabulary was the first warning. Guilty and innocent posts lean on the same words: <strong>friend</strong>, <strong>family</strong>, <strong>sister</strong>, <strong>boyfriend</strong>.</p>
+        </div>
+        <div class="pair">
+          <figure class="plate">
+            <div class="plate-head"><h3>Innocent posts</h3><span class="tag">top 20 words</span></div>
+            <canvas id="words" role="img" aria-label="Bar chart of the twenty most frequent words in innocent posts, led by im, just and like. Friends, family and friend rank fifteenth to eighteenth."></canvas>
+            <figcaption>Relationship words in <b>copper</b>. Redrawn from the report.</figcaption>
+          </figure>
+          <figure class="plate">
+            <div class="plate-head"><h3>Guilty posts</h3><span class="tag">200 most frequent words</span></div>
+            <div class="photo"><img src="/assets/portfolio/project-trial.webp" alt="Word cloud of the most frequent words in YTA posts, dominated by friend, wanting, family, sister and boyfriend." width="400" height="200"></div>
+            <figcaption>Word cloud from YTA posts.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="features">
+      <header><span class="num">03</span><h2>Features</h2></header>
+      <div class="body">
+        <div class="prose">
+          <p>A <strong>bag of words</strong> counts every word in a post, giving each of the 56,378 unique words full weight. <strong>tf–idf</strong> rescales those counts so words that appear everywhere carry no information. Adding <strong>n-grams</strong> keeps short phrases like “are guilty” together and brings back a little context.</p>
+        </div>
+        <figure class="plate">
+          <div class="plate-head"><h3>Two one-line posts</h3><span class="tag">worked example</span></div>
+          <div class="controls">
+            <span class="control"><span class="seg-label">Weights</span><span class="seg" id="weightSeg"><button type="button" data-value="bow" aria-pressed="true">Bag of words</button><button type="button" data-value="tfidf" aria-pressed="false">tf–idf</button></span></span>
+            <span class="control"><span class="seg-label">Terms</span><span class="seg" id="gramSeg"><button type="button" data-value="1" aria-pressed="true">Words</button><button type="button" data-value="2" aria-pressed="false">+ Bigrams</button></span></span>
+          </div>
+          <div class="matrix-wrap"><table class="matrix" id="matrix"></table></div>
+          <p class="formula">tf–idf(t, d) = (count of t in d ⁄ terms in d) · log₁₀(2 ⁄ posts containing t)</p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="models">
+      <header><span class="num">04</span><h2>Models</h2></header>
+      <div class="body">
+        <div class="prose">
+          <p>I compared three linear classifiers from scikit-learn: <strong>logistic regression</strong>, a <strong>support vector machine</strong> and <strong>multinomial naive Bayes</strong>. Each ran on both feature types, three n-gram ranges and two training-set sizes, for 36 models in all. A held-out set of about 3,500 posts scored each one.</p>
+          <p>Because innocent posts outnumber guilty ones, a model that always says “innocent” scores 73%. Accuracy alone hides that, so the chart also plots F1, which rewards finding the guilty posts.</p>
+        </div>
+        <figure class="plate">
+          <div class="plate-head"><h3>All 36 models</h3><span class="tag">held-out test set</span></div>
+          <div class="controls">
+            <span class="control"><span class="seg-label">Model</span><span class="seg" id="modelSeg"><button type="button" data-value="lr">Logistic</button><button type="button" data-value="svm">SVM</button><button type="button" data-value="nb">Naive Bayes</button></span></span>
+            <span class="control"><span class="seg-label">Features</span><span class="seg" id="featSeg"><button type="button" data-value="bow">BoW</button><button type="button" data-value="tfidf">tf–idf</button></span></span>
+            <span class="control"><span class="seg-label">n-grams</span><span class="seg" id="nSeg"><button type="button" data-value="1">1</button><button type="button" data-value="2">1–2</button><button type="button" data-value="3">1–3</button></span></span>
+            <span class="control"><span class="seg-label">Posts</span><span class="seg" id="mSeg"><button type="button" data-value="5">5k</button><button type="button" data-value="20">20k</button></span></span>
+          </div>
+          <canvas id="bench" role="img" aria-label="Scatter of accuracy against F1 for 36 models, with a vertical line at the 73 percent baseline."></canvas>
+          <div class="legend"><span><b style="color:var(--blue)">+</b>Logistic regression</span><span><b style="color:var(--svm)">×</b>SVM</span><span><b style="color:var(--nb)">○</b>Naive Bayes</span><span>Tap a point to select it</span></div>
+          <dl class="readouts">
+            <div class="warm"><dt>Accuracy</dt><dd id="rAcc">—</dd></div>
+            <div><dt>vs. always innocent</dt><dd id="rBase">—</dd></div>
+            <div><dt>F1 (guilty)</dt><dd id="rF1">—</dd></div>
+          </dl>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="verdict">
+      <header><span class="num">05</span><h2>Verdict</h2></header>
+      <div class="body">
+        <div class="prose">
+          <p>Only logistic regression on tf–idf features cleared the baseline, peaking at <strong>74.0%</strong>. Naive Bayes matched the baseline by predicting innocent almost every time, so its F1 fell to zero. The SVMs found more guilty posts but lost accuracy doing it.</p>
+          <p>Treating each word, or even each pair of words, as an independent token strips out the context a jury actually weighs. In the report I pointed to word embeddings and recurrent networks as the next step.</p>
+        </div>
+        <div class="docs">
+          <a href="/#projects-ai-software">More AI &amp; software <span>Portfolio ↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a href="/mis"><small>← Previous</small><strong>Microfab Capacitors</strong></a>
+      <a href="/heart-sensor"><small>Next</small><strong>Graphene Silly Putty Heart Sensors →</strong></a>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <a href="mailto:chris.w.2@live.com" title="Email Chris Williams">Chris Williams</a>
+    <span lang="el" title="Beautiful things take effort">Τὰ καλὰ κόποις κτῶνται</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="/assets/portfolio/project-page.js"></script>
+  <script>
+  (() => {
+    const { glyph, scene, segmented, clamp } = window.ProjectPage;
+    const $ = s => document.querySelector(s);
+
+    // Hero: logistic curve drawn with the timeline's lit glyphs.
+    scene($('#sigmoid'), (g, w, h, t) => {
+      const s = Math.min(w / 240, h / 150); g.translate((w - 240 * s) / 2, (h - 150 * s) / 2); g.scale(s, s);
+      glyph.font(g, 5.2);
+      const X = z => 120 + z * 16, Y = p => 128 - 104 * p, sig = z => 1 / (1 + Math.exp(-z));
+      glyph.stroke(g, t, 18, 128, 222, 128, 0, glyph.ink, 0);
+      glyph.stroke(g, t, 18, 24, 18, 128, 0, glyph.ink, 1);
+      g.globalAlpha = .55; glyph.stroke(g, t, 18, Y(.5), 222, Y(.5), 0, glyph.ink, 2, 4.5); glyph.stroke(g, t, X(0), 24, X(0), 128, 0, glyph.ink, 2, 4.5); g.globalAlpha = 1;
+      const pts = []; for (let z = -6.4; z <= 6.41; z += .32) pts.push([X(z), Y(sig(z))]);
+      glyph.path(g, t, pts, 2.2, glyph.foil, 0);
+      // A post travelling along the curve.
+      const z = 5.2 * Math.sin(t * .33), p = sig(z), px = X(z), py = Y(p);
+      g.globalAlpha = .7; glyph.stroke(g, t, px, py, px, 128, 0, p > .5 ? glyph.heat : glyph.blue, 0, 3.2); g.globalAlpha = 1;
+      g.font = '11px Consolas, monospace'; g.fillStyle = p > .5 ? '#f2ad79' : '#a2cfe8'; g.fillText('#', px, py);
+      g.font = '5.4px Consolas, monospace'; g.textAlign = 'left';
+      g.fillStyle = '#a2cfe8'; g.fillText('innocent', 24, 118);
+      g.fillStyle = '#f2ad79'; g.textAlign = 'right'; g.fillText('guilty', 220, 34);
+      g.fillStyle = '#a99c90'; g.fillText('p = 0.5', 220, Y(.5) - 5);
+      g.textAlign = 'center'; g.fillText('θᵀx  →', 120, 140);
+      g.textAlign = 'right'; g.fillText(`p(guilty) ${p.toFixed(2)}`, px > 150 ? px - 8 : px + 50, py - 8);
+    });
+
+    // 01 · Verdict split, regrouped into two classes.
+    const verdicts = [['NTA', 66, 'innocent', 'var(--blue)'], ['YTA', 20, 'guilty', 'var(--copper)'], ['NAH', 10, 'innocent', 'var(--blue-2)'], ['ESH', 5, 'guilty', 'var(--copper-2)']];
+    const split = $('#split'), total = 101, bars = {};
+    for (const [k, v, , c] of verdicts) { const b = document.createElement('div'); b.className = 'seg-bar'; b.style.background = c; b.innerHTML = `<small>${k}</small>${v >= 10 ? v + '%' : ''}`; b.title = `${k} · ${v}%`; split.append(b); bars[k] = b; }
+    const groups = ['innocent', 'guilty'].map(name => { const d = document.createElement('div'); d.className = 'group'; d.innerHTML = `<span>${name}</span>`; split.append(d); return d; });
+    function layout(mode) {
+      const order = mode === 'two' ? ['NTA', 'NAH', 'YTA', 'ESH'] : ['NTA', 'YTA', 'NAH', 'ESH'];
+      let x = 0; const gap = mode === 'two' ? 2.5 : .6, edges = {};
+      order.forEach((k, i) => { const v = verdicts.find(d => d[0] === k); const wv = v[1] / total * (100 - gap * 3 - (mode === 'two' ? 4 : 0));
+        if (mode === 'two' && i === 2) x += 4; bars[k].style.left = x + '%'; bars[k].style.width = wv + '%';
+        const grp = v[2]; edges[grp] = edges[grp] || [x, x]; edges[grp][1] = x + wv; x += wv + gap; });
+      groups[0].style.left = edges.innocent[0] + '%'; groups[0].style.width = edges.innocent[1] - edges.innocent[0] + '%';
+      groups[1].style.left = edges.guilty[0] + '%'; groups[1].style.width = edges.guilty[1] - edges.guilty[0] + '%';
+      split.classList.toggle('merged', mode === 'two');
+    }
+    segmented($('#mergeSeg'), layout)('four');
+
+    // 02 · Top words, digitised from the report's bar chart.
+    const words = [['im', 37500], ['just', 34570], ['like', 28010], ['dont', 25380], ['told', 22380], ['said', 22310], ['time', 21530], ['want', 18390], ['didnt', 18110], ['really', 17180], ['know', 16470], ['got', 15330], ['going', 13470], ['feel', 13190], ['friends', 13120], ['family', 12480], ['work', 12050], ['friend', 11980], ['ive', 11830], ['people', 11620]];
+    const people = new Set(['friends', 'family', 'friend']);
+    scene($('#words'), (g, w, h, t) => {
+      const rowH = (h - 6) / words.length, left = 62, max = 37500;
+      g.textBaseline = 'middle';
+      words.forEach(([word, n], i) => {
+        const y = 3 + rowH * (i + .5), len = (w - left - 8) * n / max, warm = people.has(word);
+        g.font = '11px Consolas, monospace'; g.textAlign = 'right'; g.fillStyle = warm ? '#f2ad79' : '#c7bab0'; g.fillText(word, left - 10, y);
+        g.font = '8px Consolas, monospace'; g.textAlign = 'center';
+        glyph.stroke(g, t, left, y, left + len, y, Math.min(3.2, rowH / 3.4), warm ? glyph.heat : glyph.ink, i * .4, 4.2);
+      });
+    });
+
+    // 03 · Worked tf–idf example (Table I of the report, extended to bigrams).
+    const docs = [['“you are guilty”', ['you', 'are', 'guilty']], ['“you are innocent”', ['you', 'are', 'innocent']]];
+    let weight = 'bow', grams = '1';
+    function terms(tokens, n) { const out = [...tokens]; if (n === '2') for (let i = 0; i < tokens.length - 1; i++) out.push(tokens[i] + ' ' + tokens[i + 1]); return out; }
+    function drawMatrix() {
+      const rows = docs.map(([label, tokens]) => [label, terms(tokens, grams)]);
+      const vocab = [...new Set(rows.flatMap(r => r[1]))];
+      const df = t => rows.filter(r => r[1].includes(t)).length;
+      let html = '<thead><tr><th>Post</th>' + vocab.map(v => `<th>${v}</th>`).join('') + '</tr></thead><tbody>';
+      for (const [label, ts] of rows) {
+        html += `<tr><td>${label}</td>` + vocab.map(v => {
+          const count = ts.filter(x => x === v).length;
+          const val = weight === 'bow' ? count : count / ts.length * Math.log10(rows.length / df(v));
+          const text = weight === 'bow' ? String(val) : val.toFixed(2);
+          return `<td class="${val === 0 ? 'zero' : weight === 'tfidf' ? 'hot' : ''}">${text}</td>`;
+        }).join('') + '</tr>';
+      }
+      $('#matrix').innerHTML = html + '</tbody>';
+    }
+    segmented($('#weightSeg'), v => { weight = v; drawMatrix(); })('bow');
+    segmented($('#gramSeg'), v => { grams = v; drawMatrix(); })('1');
+
+    // 04 · Model bench: every configuration in Tables II–IV.
+    const R = { lr: { bow: { 1: [[70.6, .30], [68.0, .32]], 2: [[69.2, .34], [68.7, .39]], 3: [[69.6, .33], [68.6, .38]] }, tfidf: { 1: [[73.5, .17], [73.7, .17]], 2: [[73.5, .19], [74.0, .17]], 3: [[73.2, .18], [73.7, .16]] } },
+      svm: { bow: { 1: [[70.8, .23], [62.1, .37]], 2: [[66.3, .35], [63.9, .37]], 3: [[52.15, .44], [62.93, .30]] }, tfidf: { 1: [[70.8, .30], [70.9, .32]], 2: [[71.6, .32], [70.7, .35]], 3: [[70.9, .31], [70.2, .35]] } },
+      nb: { bow: { 1: [[63.2, .42], [65.9, .41]], 2: [[62.6, .43], [62.7, .43]], 3: [[62.0, .42], [62.4, .43]] }, tfidf: { 1: [[73.5, 0], [73.5, 0]], 2: [[73.4, 0], [73.4, 0]], 3: [[73.5, 0], [73.5, .01]] } } };
+    const style = { lr: ['+', '#a2cfe8'], svm: ['×', '#c3c9b7'], nb: ['○', '#c4a982'] };
+    const points = [];
+    for (const model in R) for (const feat in R[model]) for (const n in R[model][feat]) R[model][feat][n].forEach(([acc, f1], i) => points.push({ model, feat, n, m: i ? '20' : '5', acc, f1 }));
+    const sel = { model: 'lr', feat: 'tfidf', n: '2', m: '20' };
+    let geom = null;
+    const bench = scene($('#bench'), (g, w, h, t) => {
+      const L = w < 480 ? 34 : 46, B = 34, T = 14, Rr = 12;
+      const x = a => L + (a - 50) / 27 * (w - L - Rr), y = f => h - B - f / .48 * (h - B - T);
+      geom = { x, y };
+      g.font = '10px Consolas, monospace'; g.textBaseline = 'middle';
+      // Grid of dots.
+      g.fillStyle = 'rgba(141,120,105,.35)';
+      for (let a = 50; a <= 77; a += 5) { g.textAlign = 'center'; g.fillStyle = '#a99c90'; g.fillText(a + '%', x(a), h - B + 14); g.fillStyle = 'rgba(141,120,105,.35)'; for (let yy = T; yy < h - B; yy += 6) g.fillText('·', x(a), yy); }
+      for (let f = 0; f <= .4001; f += .1) { g.textAlign = 'right'; g.fillStyle = '#a99c90'; g.fillText(f.toFixed(1), L - 8, y(f)); g.fillStyle = 'rgba(141,120,105,.35)'; g.textAlign = 'center'; for (let xx = L; xx < w - Rr; xx += 7) g.fillText('·', xx, y(f)); }
+      g.textAlign = 'center'; g.fillStyle = '#a99c90'; g.fillText('Accuracy on held-out posts', L + (w - L) / 2, h - 6);
+      g.save(); g.translate(10, T + (h - B - T) / 2); g.rotate(-Math.PI / 2); g.fillText('F1 (guilty)', 0, 0); g.restore();
+      // Baseline: always innocent.
+      g.save(); g.strokeStyle = 'rgba(242,173,121,.75)'; g.lineWidth = 1; g.setLineDash([2, 3]);
+      g.beginPath(); g.moveTo(Math.round(x(73)) + .5, T); g.lineTo(Math.round(x(73)) + .5, h - B); g.stroke(); g.restore();
+      g.fillStyle = '#f2ad79'; g.textAlign = 'right'; g.font = '10px Consolas, monospace'; g.fillText('always innocent 73% →', x(73) - 6, T + 6);
+      // Points.
+      g.textAlign = 'center';
+      for (const p of points) {
+        const on = p.model === sel.model && p.feat === sel.feat && p.n === sel.n && p.m === sel.m;
+        if (on) continue;
+        const [ch, col] = style[p.model]; g.globalAlpha = .8 + .2 * Math.sin(t * 1.3 + p.acc);
+        g.font = (p.model === 'nb' ? 13 : 15) + 'px Consolas, monospace'; g.fillStyle = col; g.fillText(ch, x(p.acc), y(p.f1));
+      }
+      g.globalAlpha = 1;
+      const s = points.find(p => p.model === sel.model && p.feat === sel.feat && p.n === sel.n && p.m === sel.m);
+      if (s) {
+        const sx = x(s.acc), sy = y(s.f1); g.strokeStyle = 'rgba(242,173,121,.55)'; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(sx, sy); g.lineTo(sx, h - B); g.moveTo(sx, sy); g.lineTo(L, sy); g.stroke(); g.setLineDash([]);
+        g.beginPath(); g.arc(sx, sy, 11 + 1.5 * Math.sin(t * 2), 0, Math.PI * 2); g.strokeStyle = '#f2ad79'; g.lineWidth = 1.2; g.stroke();
+        g.font = '17px Consolas, monospace'; g.fillStyle = '#f2ad79'; g.fillText(style[s.model][0], sx, sy);
+      }
+    });
+    const setters = {};
+    function update() {
+      const s = points.find(p => p.model === sel.model && p.feat === sel.feat && p.n === sel.n && p.m === sel.m);
+      $('#rAcc').innerHTML = s.acc.toFixed(1) + '<small>%</small>';
+      const d = s.acc - 73; $('#rBase').innerHTML = (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(1) + '<small>points</small>';
+      $('#rF1').textContent = s.f1.toFixed(2);
+      bench.invalidate();
+    }
+    for (const [id, key] of [['#modelSeg', 'model'], ['#featSeg', 'feat'], ['#nSeg', 'n'], ['#mSeg', 'm']]) setters[key] = segmented($(id), v => { sel[key] = v; update(); });
+    for (const key in sel) setters[key](sel[key]);
+    $('#bench').addEventListener('click', e => {
+      if (!geom) return; const r = e.currentTarget.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+      let best = null, bd = 22; for (const p of points) { const d = Math.hypot(geom.x(p.acc) - mx, geom.y(p.f1) - my); if (d < bd) { bd = d; best = p; } }
+      if (best) for (const key of ['model', 'feat', 'n', 'm']) setters[key](best[key]);
+    });
+  })();
+  </script>
+</body>
+</html>

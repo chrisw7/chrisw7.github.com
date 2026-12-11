@@ -1,107 +1,138 @@
----
-layout: default
-title: portfolio
----
-
-<div class="container">
-	{% assign schools = "University of Waterloo, MIT/Harvard, McMaster University" | split: ", " %}
-	{% assign projects = site.projects | sort: "order" %}
-	<div style="display: flex;">
-		<div><br></div>
-		<div style="text-align: left; margin: 8px 0 5px 0; font-family: 'Open Sans', Helvetica, Arial, sans-serif;">
-			<b>hover to filter ⌄<br></b> <span style="color:#999;"><span id="RD">R&D</span> | <span id="bio">Biomedical</span>
-				| <span id="MATLAB">MATLAB</span> | <span id="python">Python</span> | <span id="C">C++</span> | <span id="LabVIEW">LabVIEW</span></span>
-		</div>
-	</div>
-	<div class="grid tiles">
-		{% for project in projects %}
-		{% if project.img-tall %}
-		<div class="tile square {{ project.categories | join: ' ' }} {% case project.school %}{% when 'University of Waterloo' %}uw"
-		 {% when 'MIT/Harvard' %}mit"{% when 'McMaster University' %}mc"{% endcase %}">
-			<a href="{{ project.url | prepend: site.baseurl }}">
-				<img src="{{ site.baseurl}}/images/{{ project.img-tall }}"></img>
-				<span class="caption">{{ project.title | join: ' ' }}</span>
-			</a>
-		</div>
-		{% elsif project.img-wide %}
-		<div class="tile wide {{ project.categories | join: ' ' }} {% case project.school %}{% when 'University of Waterloo' %}uw" {%
-		 when 'MIT/Harvard' %}mit"{% when 'McMaster University' %}mc"{% endcase %}">
-			<a href="{{ project.url | prepend: site.baseurl }}">
-				<img src="{{ site.baseurl}}/images/{{ project.img-wide }}"></img>
-				<span class="caption">{{ project.title }}</span>
-			</a>
-		</div>
-		{% else %}
-		<div class="tile small {{ project.categories | join: ' ' }} {% case project.school %}{% when 'University of Waterloo' %}uw"
-		 {% when 'MIT/Harvard' %}mit"{% when 'McMaster University' %}mc"{% endcase %}">
-			<a href="{{ project.url | prepend: site.baseurl }}">
-				<img src="{{ site.baseurl}}/images/{{ project.img }}"></img>
-				<span class="caption">{{ project.title }}</span>
-			</a>
-		</div>
-		{% endif %}
-		{% endfor %}
-	</div>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chris Williams · Engineering portfolio</title>
+  <meta name="description" content="Chris Williams’s engineering portfolio. Explore stretchable graphene transistors, membrane experiments, microfabrication and machine learning.">
+  <link rel="stylesheet" href="/assets/portfolio/device-study.css">
+  <link rel="stylesheet" href="/assets/portfolio/hybrid.css">
+  <link rel="stylesheet" href="/assets/portfolio/hybrid-lab.css">
+  <link rel="stylesheet" href="/assets/portfolio/hybrid-studio.css">
+</head>
+<body>
+<noscript><p style="color:#f5ece1;padding:1rem">Explore my work on <a href="/graphene">graphene membranes</a>, <a href="/mems">MEMS actuators</a> and <a href="/trial">machine learning</a>, or <a href="mailto:chris.w.2@live.com">email me</a>.</p></noscript>
+<div class="folio" data-device-study="load" data-channel-study>
+  <header class="mast">
+    <div class="wrap">
+      <a class="name" href="#top">Chris Williams <span>Engineering portfolio</span></a>
+      <nav aria-label="Portfolio">
+        <a href="#selected-projects">Work</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#papers">Papers</a>
+        <button class="motion" type="button">Pause motion</button>
+        <a class="social" href="https://www.linkedin.com/in/cmaw95/">LinkedIn ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="reader" tabindex="0" aria-label="Portfolio">
+    <div class="hero" id="top">
+      <canvas class="field" role="img" aria-label="An undulating graphene lattice in copper and blue, drawn with text."></canvas>
+      <div class="wrap">
+        <div class="intro">
+          <h1 aria-label="I build electronic devices, automated test systems and wearable sensors.">I build <em aria-hidden="true">electronic devices.</em></h1>
+          <p>From the <a href="#about">cleanroom</a> to the test bench, my interdisciplinary research brings together <a href="#graphene">2D materials</a>, device fabrication, and <a href="#mems">electrical measurement</a>. I’m exploring the role of <a href="#trial">AI</a> in the future of research.</p>
+          <div class="shortcuts"><a href="#queens-phd">Doctoral research ↘</a><a href="#selected-projects">Selected work ↓</a></div>
+        </div>
+      </div>
+    </div>
+    <section id="selected-projects" class="jobs" aria-labelledby="work-title">
+      <div class="rail"><div class="wrap">
+        <h2 id="work-title"><a href="#selected-projects">Selected work ↓</a></h2>
+        <a href="#archive">All projects ↘</a>
+      </div></div>
+      <div class="wrap">
+        <div class="index">
+          <div class="shelf" role="group" aria-label="Featured projects">
+            <button aria-controls="queens-phd" aria-pressed="true"><span>Stretchable transistors</span><small>Queen’s University · Doctoral research</small></button>
+            <button aria-controls="graphene" aria-pressed="false"><span>Graphene membranes</span><small>MIT · Instrumentation</small></button>
+            <button aria-controls="trial" aria-pressed="false"><span>Trial by Classifier</span><small>Queen’s University · Machine learning</small></button>
+            <button aria-controls="mems" aria-pressed="false"><span>MEMS actuators</span><small>Waterloo · Microfabrication</small></button>
+          </div>
+          <div class="exhibits">
+            <article id="queens-phd" aria-label="Stretchable transistors">
+              <div id="load"></div>
+              <p>I designed a folding frame to keep strain away from the graphene channel. In limited quasi-static tests, one transistor retained about 95% of its initial effective mobility at 165% applied frame strain.</p>
+              <div class="links"><button id="see-device">View fabricated device ↗</button><a href="#papers">Manuscript ↓</a></div>
+            </article>
+            <article id="graphene" aria-label="Graphene membranes" hidden>
+              <div class="panel-top"><h3>One pore under pressure</h3><small>MIT · 400 nm</small></div>
+              <div class="pore" data-workroom-focus></div>
+              <div class="tools"><label for="zoom">Micrograph</label><input id="zoom" type="range" min="0" max="100" value="100" aria-label="Zoom from the micrograph into the schematic"><button id="zoom-to">Zoom out</button></div>
+              <p>I fabricated single-layer graphene membranes and built the LabVIEW system that recorded pressure and flow during burst tests.</p>
+              <div class="links"><a data-article href="/graphene">Read the project ↗</a><a href="https://doi.org/10.1021/acs.nanolett.7b00442">Nano Letters ↗</a></div>
+            </article>
+            <article id="trial" aria-label="Trial by Classifier" hidden>
+              <div class="panel-top"><h3>Predicting Reddit verdicts</h3><small>27,902 posts</small></div>
+              <div class="scores" aria-live="polite"></div>
+              <div class="tools features"><span>Word features</span><button aria-pressed="false" data-encoding="counts">Counts</button><button aria-pressed="true" data-encoding="tfidf">TF–IDF</button></div>
+              <p>I tried 36 model configurations. The best logistic regression model reached 74% accuracy, one percentage point above always predicting “innocent.”</p>
+              <div class="links"><a data-article href="/trial">Explore all 36 models ↗</a></div>
+            </article>
+            <article id="mems" aria-label="MEMS actuators" hidden>
+              <div class="panel-top"><h3>Pull-in voltage</h3><small>Electrostatic · Schematic</small></div>
+              <figure class="pull-in">
+                <div class="plates">
+                  <div class="plate model"><div class="plate-head">Model <b>4.47 V</b></div></div>
+                  <div class="plate bench"><div class="plate-head">Lab <b>30 V</b></div></div>
+                </div>
+                <div class="tools sweep">
+                  <button type="button" id="sweep">Run sweep</button>
+                  <input id="voltage" type="range" min="0" max="32" step="0.01" value="12" aria-label="Applied voltage in volts">
+                  <output for="voltage" aria-live="off">12.00 V</output>
+                </div>
+              </figure>
+              <p>Our model predicted pull-in at 4.47 V. Our wafer never reached the release step, so we tested another team’s device. Its plate snapped down at 30 V and the device shorted.</p>
+              <div class="links"><a data-article href="/mems">Compare model and measurement ↗</a></div>
+            </article>
+          </div>
+        </div>
+        <details id="archive">
+          <summary>Project archive <small>12 articles</small></summary>
+          <div class="filters" role="group" aria-label="Project filter"></div>
+          <div class="library"></div>
+        </details>
+      </div>
+    </section>
+    <section id="about"></section>
+    <div class="wrap">
+      <section class="record" id="experience">
+        <h2>Experience</h2>
+        <div class="roles" data-marks></div>
+        <aside class="studio-press" aria-labelledby="press-title">
+          <h3 id="press-title">In the press</h3>
+          <div class="press-list">
+            <a href="https://smithengineering.queensu.ca/news/2021/11/Inaugural-IBET-Momentum-Fellowship-recipient-Chris-Williams-to-study-wearable-tech-that-monitors-health.html" aria-label="Smith Engineering — Queen’s inaugural IBET Momentum Fellow"><img src="/assets/portfolio/press-smith.webp" alt=""><span>Smith Eng<span class="full-name">ineering</span><span class="abbrev">.</span></span></a>
+            <a href="https://nanofabkingston.ca/chris-williams-receives-the-inaugural-ibet-momentum-fellowship-at-queens/" aria-label="NanoFabrication Kingston — Chris Williams receives the inaugural IBET fellowship"><img src="/assets/portfolio/press-nfk.webp" alt=""><span class="long">NanoFabrication Kingston</span><span class="brief">NFK</span></a>
+            <a href="https://phys.org/news/2017-04-graphene-high-pressure.html" aria-label="MIT News via Phys.org — Graphene holds up under high pressure"><img src="/assets/portfolio/press-mit.webp" alt=""><span>MIT News<span class="reprint"> via Phys.org</span></span></a>
+            <a href="https://wyss.harvard.edu/news/bioinspired-energy-efficient-filtration-mechanism-wins-techconnect-award/" aria-label="Wyss Institute — TechConnect award for the filtration technology"><img src="/assets/portfolio/press-wyss.webp" alt="">Wyss Institute</a>
+          </div>
+        </aside>
+      </section>
+      <section class="record" id="papers">
+        <h2>Research papers</h2>
+        <div class="papers">
+          <div><small>Williams &amp; Kabiri Ameri · Under review</small><h3>Strain-engineering using an auxetic interface for wearable stretchable electronics</h3><a href="#queens-phd">Explore the frame ↑</a></div>
+          <div><small>Alvarenga et al. · APL Materials · 2018</small><h3><a href="https://doi.org/10.1063/1.5047480">Research Update: Liquid gated membrane filtration performance with inorganic particle suspensions ↗</a></h3><a href="https://wyss.harvard.edu/news/bioinspired-energy-efficient-filtration-mechanism-wins-techconnect-award/">Wyss Institute coverage ↗</a></div>
+          <div><small>Wang et al. · Nano Letters · 2017</small><h3><a href="https://doi.org/10.1021/acs.nanolett.7b00442">Single-Layer Graphene Membranes Withstand Ultrahigh Applied Pressure ↗</a></h3><a href="https://phys.org/news/2017-04-graphene-high-pressure.html">MIT News via Phys.org ↗</a></div>
+        </div>
+      </section>
+    </div>
+    <footer><div class="wrap"><a href="mailto:chris.w.2@live.com">Email Chris ↗</a><span lang="el" title="Beautiful things take effort">Τὰ καλὰ κόποις κτῶνται</span><a href="#top">Back to top ↑</a></div></footer>
+  </main>
+  <dialog><div class="panel-top"><h3></h3><button id="close">Close ×</button></div><div class="detail"></div></dialog>
 </div>
-
-<script>
-	$('#RD').hover(function () {
-		$(".tile:not(.RD)").addClass("fade");
-		this.style.color = "black";
-		this.style.background = "#fce234";
-	}, function () {
-		$(".tile:not(.RD)").removeClass("fade");
-		this.style.color = "#999";
-		this.style.background = "none";
-	});
-
-	$('#bio').hover(function () {
-		$(".tile:not(.bio)").addClass("fade");
-		this.style.color = "black";
-		this.style.background = "#fce234";
-	}, function () {
-		$(".tile:not(.bio)").removeClass("fade");
-		this.style.color = "#999";
-		this.style.background = "none";
-	});
-
-	$('#MATLAB').hover(function () {
-		$(".tile:not(.MATLAB)").addClass("fade");
-		this.style.color = "black";
-		this.style.background = "#fce234";
-	}, function () {
-		$(".tile:not(.MATLAB)").removeClass("fade");
-		this.style.color = "#999";
-		this.style.background = "none";
-	});
-
-	$('#C').hover(function () {
-		$(".tile:not(.C)").addClass("fade");
-		this.style.color = "black";
-		this.style.background = "#fce234";
-	}, function () {
-		$(".tile:not(.C)").removeClass("fade");
-		this.style.color = "#999";
-		this.style.background = "none";
-	});
-
-	$('#python').hover(function () {
-		$(".tile:not(.python)").addClass("fade");
-		this.style.color = "black";
-		this.style.background = "#fce234";
-	}, function () {
-		$(".tile:not(.python)").removeClass("fade");
-		this.style.color = "#999";
-		this.style.background = "none";
-	});
-
-	$('#LabVIEW').hover(function () {
-		$(".tile:not(.LabVIEW)").addClass("fade");
-		this.style.color = "black";
-		this.style.background = "#fce234";
-	}, function () {
-		$(".tile:not(.LabVIEW)").removeClass("fade");
-		this.style.color = "#999";
-		this.style.background = "none";
-	});
-</script>
+<script src="/assets/portfolio/wavefront-sheet.js"></script>
+<script src="/assets/portfolio/career-history.js"></script>
+<script src="/assets/portfolio/frame-contours.js"></script>
+<script src="/assets/portfolio/device-study.js"></script>
+<script src="/assets/portfolio/scroll-figure.js"></script>
+<script src="/assets/portfolio/frame-load.js"></script>
+<script src="/assets/portfolio/pore-study.js"></script>
+<script src="/assets/portfolio/hybrid-lab.js"></script>
+<script src="/assets/portfolio/motion-marks.js"></script>
+<script src="/assets/portfolio/hybrid-pull-in.js"></script>
+<script src="/assets/portfolio/hybrid.js"></script>
+</body>
+</html>

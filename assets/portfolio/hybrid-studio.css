@@ -1,0 +1,74 @@
+.plates {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;padding-block:22px 18px}
+.plate {color:var(--gold);min-width:0}
+.plate.bench {color:var(--blue)}
+.plate-head {font:clamp(16px,1.45vw,20px)/1.2 var(--serif);display:flex;align-items:baseline;justify-content:space-between;gap:5px;color:var(--fg)}
+.plate-head b {font:12px var(--mono);color:var(--gold)}
+.plate.bench b {color:var(--blue)}
+.plate svg {display:block;width:100%;margin-top:7px}
+.plate .state {display:block;text-align:center;font:12px var(--mono);color:var(--soft)}
+.plate .contact {color:inherit}
+.sweep {flex-wrap:nowrap;gap:clamp(6px,1.3vw,18px)}
+#voltage {min-width:0;cursor:ew-resize;accent-color:var(--gold)}
+#sweep {min-width:12ch}
+.sweep output {width:7ch;text-align:right;color:var(--fg)}
+.roles[data-marks] {--date:122px;--space:16px;--mark:28px;--offset:calc(var(--date) + var(--mark) + 2 * var(--space))}
+.roles[data-marks] .role-heading {
+  display:grid;align-items:center;grid-template-columns:var(--date) var(--mark) minmax(0,1fr) 14px;gap:var(--space);
+}
+/* The shield files include varying amounts of white space. Keep the same
+   outside dimensions while compensating for their built-in margins. */
+.school-mark {display:block;background:white;border-radius:4px;width:var(--mark);height:var(--mark);object-fit:contain;padding:calc(var(--mark) * .14)}
+.school-mark[data-school="queens"] {padding:0}
+.school-mark:is([data-school="waterloo"],[data-school="harvard"]) {padding:calc(var(--mark) * .055)}
+.roles[data-marks] .role-heading time {width:auto}
+.roles[data-marks] p {margin-left:var(--offset)}
+.roles .coops,.studio-press h3 {
+  color:var(--gold);font:11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+}
+.roles .coops {
+  display:flex;align-items:center;gap:14px;padding:24px 0 4px;border:0;
+}
+.roles .coops:after {content:"";flex:1;height:1px;background:var(--line)}
+.roles[data-marks] .placement {margin-left:0}
+.roles[data-marks] .placement strong {font-size:clamp(19px,1.6vw,25px)}
+#experience {
+  grid-template-columns:26fr 69fr;grid-template-rows:auto 1fr;row-gap:36px;
+  grid-template-areas:"heading roles" "press roles";
+}
+#experience h2 {grid-area:heading}
+#experience .roles {grid-area:roles;min-width:0}
+.studio-press {grid-area:press;align-self:start}
+.press-list {display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-top:14px;max-width:242px}
+.press-list a {
+  display:inline-flex;align-items:center;gap:9px;max-width:100%;padding:4px 12px 4px 4px;
+  border:1px solid #604f43;border-radius:30px;font-size:13px;line-height:1.25;color:var(--soft);
+}
+.press-list img {width:27px;height:27px;object-fit:cover;border-radius:50%}
+.press-list a:after {content:"↗";font-size:12px;color:var(--blue);margin-left:auto}
+.press-list .brief,.press-list .abbrev {display:none}
+.press-list a:is(:hover,:focus-visible) {color:var(--gold);border-color:#ad815d;background:#332a24}
+@media(max-width:1050px) {
+  #experience {grid-template-columns:1fr;grid-template-areas:"heading" "roles" "press";grid-template-rows:auto;gap:28px}
+  .press-list {grid-template-columns:repeat(2,minmax(0,1fr));max-width:510px}
+}
+@media(max-width:510px) {
+  .press-list .long,.press-list .reprint {display:none}
+  .press-list .brief {display:inline}
+}
+@media(max-width:640px){
+  .roles[data-marks] {--space:12px;--mark:24px}
+  .roles[data-marks] .role-heading {grid-template-columns:var(--mark) minmax(0,1fr) 14px;row-gap:6px;padding-right:0}
+  .roles[data-marks] .role-heading time {grid-column:2/-1}
+  .roles[data-marks] summary:after {position:static;grid-area:2/3}
+  .roles[data-marks] .school-mark {grid-area:1/1/3/2;align-self:start;margin-top:2px}
+  .roles[data-marks] .role-heading span {grid-area:2/2}
+  .roles[data-marks] p {margin-left:calc(var(--mark) + var(--space))}
+  .press-list {gap:8px}
+  .press-list a {font-size:12px;gap:6px;padding-right:9px}
+}
+@media(max-width:385px) {
+  .press-list .full-name {display:none}
+  .press-list .abbrev {display:inline}
+  .press-list a {gap:4px;font-size:11px;padding-right:6px}
+  .press-list img {width:22px;height:22px}
+}
