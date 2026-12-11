@@ -61,6 +61,15 @@ h1 em {color:var(--gold);font-size:.92em;display:block;min-height:1.07em;white-s
 .pc-action,.tools button {color:var(--blue)}
 .load-study figcaption {padding-top:8px;font:11px/1.4 var(--mono);color:var(--pc-dim)}
 .exhibits p {color:var(--soft);font-size:clamp(14px,1.15vw,17px);max-width:60ch;margin-top:19px}
+.device-results {display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:14px 0 0}
+.device-results div {border-top:1px solid var(--line);padding-top:10px}
+.device-results dt {font:12px/1.4 var(--mono);color:var(--gold)}
+.device-results dd {margin:5px 0 0;color:var(--soft);font-size:clamp(14px,1.08vw,16px);line-height:1.5}
+.device-results strong {font-weight:600;color:var(--fg)}
+.exhibits {container-type:inline-size}
+@container (width < 470px) {
+  .device-results {grid-template-columns:1fr;gap:10px}
+}
 .links {margin-top:12px;font-size:13px;gap:12px 21px}
 .tools {padding-block:10px;gap:12px;border-block:1px solid var(--line);flex-wrap:wrap}
 .tools input {min-width:70px;flex:1;accent-color:var(--blue)}
@@ -103,7 +112,7 @@ details[open]>summary:after {content:"−"}
 .papers small {color:var(--gold)}
 .papers div>a {font-size:13px}
 footer {border-top:1px solid var(--line)}
-footer span {font:14px "Palatino Linotype","Times New Roman",serif;opacity:.57;text-align:center}
+
 dialog {width:min(90%,550px);padding:22px;background:#2c2521;color:var(--fg);border:1px solid #766250}
 dialog::backdrop {background:#120f0dc9}
 dialog button {font:12px var(--mono);white-space:nowrap}
@@ -143,5 +152,5 @@ dialog button {font:12px var(--mono);white-space:nowrap}
   .roles .placement {margin-left:16px}
   .library {grid-template-columns:1fr}
   footer .wrap {height:auto;min-height:45px;display:grid;grid-template-columns:max-content auto max-content}
-  footer span {font-size:12px}
+
 }

@@ -3,22 +3,26 @@ window.careerHistory = [
   {
     id: 'queens-phd',
     org: 'Queen’s University',
-    role: 'PhD · Electrical & Computer Engineering',
+    role: 'PhD research · Electrical & Computer Engineering',
     dates: '2021–2026',
     kind: 'Education',
-    summary: 'I designed a stretchable frame to shield graphene transistors from strain, then measured how the devices conducted as the frame opened.',
+    summary: 'I fabricated graphene transistors on flexible parylene islands and mounted them on a folding silicone frame. I mapped strain optically and measured how well the transistors conducted as the frame stretched.',
     details: [
       {
         title: 'Transport modelling',
-        text: 'I used a tight-binding model to study how changes in carbon bond lengths affect conduction, then used finite element modelling to work out where the frame would bend.'
+        text: 'I used tight-binding models to study electrical transport in graphene. Finite element simulations helped me predict where the frame would bend.'
       },
       {
-        title: 'Fabrication and testing',
-        text: 'I fabricated transistors on flexible parylene islands and integrated them into the frame. In limited quasi-static tests, a representative device retained about 95% of its initial effective mobility at 165% applied strain.'
+        title: 'Lab systems',
+        text: 'I managed four lab systems for graphene growth by chemical vapour deposition, parylene coating, Raman spectroscopy and electrical characterization.'
       },
       {
-        title: 'Teaching and shared facilities',
-        text: 'I gave guest lectures in microfabrication and sensor fabrication, served on the Nanofabrication Kingston Technical Advisory Committee, and taught as a TA in algorithms and in sensors and actuators.'
+        title: 'Shared facilities',
+        text: 'When another researcher at NanoFabrication Kingston lost graphene during photoresist removal, we looked at a microscope image together. I asked whether agitation during that step could have lifted the graphene.'
+      },
+      {
+        title: 'Teaching',
+        text: 'I worked as a teaching assistant in data structures, algorithms, sensors and actuators.'
       }
     ],
     art: 'sheet'
@@ -26,11 +30,16 @@ window.careerHistory = [
   {
     id: 'queens-graduate',
     org: 'Queen’s University',
-    role: 'Master’s research · Electrical & Computer Engineering',
+    role: 'Graduate research · Electrical & Computer Engineering',
     dates: '2019–2021',
     kind: 'Education',
-    summary: 'I joined Shideh Ameri’s new research group. My labmates and I helped equip the lab and develop processes for the available cleanroom tools. I was promoted to the PhD program in 2021.',
-    details: [],
+    summary: 'I developed fabrication processes using the tools available at NanoFabrication Kingston. I was promoted to the PhD program in 2021.',
+    details: [
+      {
+        title: 'Electrical testing',
+        text: 'We could already test devices in the shared cleanroom. I helped choose a probe station for the measurements we wanted to run in our own lab. I worked with Signatone and Keysight on probe positioning and the connections to our semiconductor parameter analyzer.'
+      }
+    ],
     art: 'frame'
   },
   {
@@ -39,11 +48,11 @@ window.careerHistory = [
     role: 'BASc · Nanotechnology Engineering',
     dates: '2013–2018',
     kind: 'Education',
-    summary: 'Our capstone team turned graphene-infused Silly Putty into a pulse sensor. My research placements during the degree follow below.',
+    summary: 'For our capstone, I led a team that turned graphene-infused Silly Putty into a pulse sensor. We measured how its resistance changed under pressure.',
     details: [
       {
         title: 'From mask to actuator',
-        text: 'Our group designed and simulated MEMS actuators, fabricated them in the student cleanroom, and tested how closely they followed the models.'
+        text: 'In the student cleanroom, we patterned MEMS actuators we had designed and simulated. Our wafer never reached the release step, so we measured pull-in on another team’s device.'
       }
     ],
     art: 'waterloo'
@@ -54,7 +63,7 @@ window.careerHistory = [
     role: 'Laboratory Research Assistant · Aizenberg Lab',
     dates: 'May–Aug 2017',
     kind: 'Research placement',
-    summary: 'I designed experiments and built the data acquisition system for measuring the filtration performance of liquid-gated membranes.',
+    summary: 'I designed experiments to measure the energy used in liquid-gated membrane filtration and built a data acquisition interface for the pumps and sensors.',
     details: [],
     art: 'membrane'
   },
@@ -74,7 +83,7 @@ window.careerHistory = [
     role: 'Laboratory Research Assistant · Karnik Lab',
     dates: 'Sep 2015–Apr 2016',
     kind: 'Research placement',
-    summary: 'I fabricated single-layer graphene membranes and built the acquisition system used to investigate how much pressure they could withstand.',
+    summary: 'I made single-layer graphene membranes and built the system we used to measure how much pressure they could withstand before bursting.',
     details: [],
     art: 'membrane'
   },
@@ -94,7 +103,7 @@ window.careerHistory = [
     role: 'Hardware Engineering Intern · Deen Lab',
     dates: 'May–Aug 2014',
     kind: 'Research placement',
-    summary: 'I repaired prototype boards and measured noise and power consumption in contactless ECG electrodes.',
+    summary: 'I tested contactless ECG electrode prototypes, repaired boards and measured noise and power consumption. The results supported an application note for an industry collaborator.',
     details: [],
     art: 'ecg'
   }

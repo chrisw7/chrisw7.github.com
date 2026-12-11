@@ -1,0 +1,20 @@
+/* Give the polytonic Greek accents the same quiet treatment across the portfolio. */
+footer .wrap, footer.foot {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  height: 45px;
+  align-items: center;
+}
+footer a:last-child {justify-self: end}
+footer span[lang="el"] {
+  color: #a0968c;
+  font: 400 12px/1.25 "Segoe UI", "Noto Sans", Arial, sans-serif;
+  letter-spacing: .02em;
+  text-align: center;
+  text-wrap: balance;
+}
+@media (max-width: 520px) {
+  footer .wrap, footer.foot {grid-template-columns: max-content 1fr max-content; gap: 6px; font-size: 12px}
+  footer span[lang="el"] {font-size: 11px}
+}

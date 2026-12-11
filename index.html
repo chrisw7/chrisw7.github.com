@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chris Williams · Engineering portfolio</title>
-  <meta name="description" content="Chris Williams’s engineering portfolio. Explore stretchable graphene transistors, membrane experiments, microfabrication and machine learning.">
+  <meta name="description" content="Chris Williams designs and fabricates electronic devices and builds the systems to test them. Projects include stretchable transistors and graphene membranes.">
   <link rel="stylesheet" href="/assets/portfolio/device-study.css">
   <link rel="stylesheet" href="/assets/portfolio/hybrid.css">
   <link rel="stylesheet" href="/assets/portfolio/hybrid-lab.css">
   <link rel="stylesheet" href="/assets/portfolio/hybrid-studio.css">
+  <link rel="stylesheet" href="/assets/portfolio/motto.css">
 </head>
 <body>
 <noscript><p style="color:#f5ece1;padding:1rem">Explore my work on <a href="/graphene">graphene membranes</a>, <a href="/mems">MEMS actuators</a> and <a href="/trial">machine learning</a>, or <a href="mailto:chris.w.2@live.com">email me</a>.</p></noscript>
@@ -32,7 +33,7 @@
       <div class="wrap">
         <div class="intro">
           <h1 aria-label="I build electronic devices, automated test systems and wearable sensors.">I build <em aria-hidden="true">electronic devices.</em></h1>
-          <p>From the <a href="#about">cleanroom</a> to the test bench, my interdisciplinary research brings together <a href="#graphene">2D materials</a>, device fabrication, and <a href="#mems">electrical measurement</a>. I’m exploring the role of <a href="#trial">AI</a> in the future of research.</p>
+          <p>My interdisciplinary research takes me from the <a href="#about">cleanroom</a> to the test bench. I fabricate devices with <a href="#graphene">2D materials</a> and build systems to measure how they respond to strain and <a href="#mems">voltage</a>. I’m interested in how <a href="#projects-ai-software">AI</a> could help us design experiments.</p>
           <div class="shortcuts"><a href="#queens-phd">Doctoral research ↘</a><a href="#selected-projects">Selected work ↓</a></div>
         </div>
       </div>
@@ -53,8 +54,12 @@
           <div class="exhibits">
             <article id="queens-phd" aria-label="Stretchable transistors">
               <div id="load"></div>
-              <p>I designed a folding frame to keep strain away from the graphene channel. In limited quasi-static tests, one transistor retained about 95% of its initial effective mobility at 165% applied frame strain.</p>
-              <div class="links"><button id="see-device">View fabricated device ↗</button><a href="#papers">Manuscript ↓</a></div>
+              <p>I designed the frame so its hinges could open as it stretched, keeping strain low in the graphene channel.</p>
+              <dl class="device-results">
+                <div><dt>Quasi-static test</dt><dd>One transistor retained <strong>about 95%</strong> of its initial effective mobility at 165% global frame strain.</dd></div>
+                <div><dt>Cycling test</dt><dd>I stretched the frame to about 150% global strain for <strong>1,000 cycles</strong>. The median source–drain resistance over the last 20 cycles was close to the initial value.</dd></div>
+              </dl>
+              <div class="links"><button id="see-device">View fabricated device ↗</button><a href="#papers">Accepted paper ↓</a></div>
             </article>
             <article id="graphene" aria-label="Graphene membranes" hidden>
               <div class="panel-top"><h3>One pore under pressure</h3><small>MIT · 400 nm</small></div>
@@ -67,7 +72,7 @@
               <div class="panel-top"><h3>Predicting Reddit verdicts</h3><small>27,902 posts</small></div>
               <div class="scores" aria-live="polite"></div>
               <div class="tools features"><span>Word features</span><button aria-pressed="false" data-encoding="counts">Counts</button><button aria-pressed="true" data-encoding="tfidf">TF–IDF</button></div>
-              <p>I tried 36 model configurations. The best logistic regression model reached 74% accuracy, one percentage point above always predicting “innocent.”</p>
+              <p>I tested 36 model configurations. My best logistic regression model got 74% of the verdicts right. Always guessing "innocent" got 73% right.</p>
               <div class="links"><a data-article href="/trial">Explore all 36 models ↗</a></div>
             </article>
             <article id="mems" aria-label="MEMS actuators" hidden>
@@ -113,7 +118,7 @@
       <section class="record" id="papers">
         <h2>Research papers</h2>
         <div class="papers">
-          <div><small>Williams &amp; Kabiri Ameri · Under review</small><h3>Strain-engineering using an auxetic interface for wearable stretchable electronics</h3><a href="#queens-phd">Explore the frame ↑</a></div>
+          <div><small>Williams &amp; Kabiri Ameri · Advanced Materials Technologies · Accepted December 2026</small><h3>Strain-engineering using an auxetic interface for wearable stretchable electronics</h3><a href="#queens-phd">Explore the frame ↑</a></div>
           <div><small>Alvarenga et al. · APL Materials · 2018</small><h3><a href="https://doi.org/10.1063/1.5047480">Research Update: Liquid gated membrane filtration performance with inorganic particle suspensions ↗</a></h3><a href="https://wyss.harvard.edu/news/bioinspired-energy-efficient-filtration-mechanism-wins-techconnect-award/">Wyss Institute coverage ↗</a></div>
           <div><small>Wang et al. · Nano Letters · 2017</small><h3><a href="https://doi.org/10.1021/acs.nanolett.7b00442">Single-Layer Graphene Membranes Withstand Ultrahigh Applied Pressure ↗</a></h3><a href="https://phys.org/news/2017-04-graphene-high-pressure.html">MIT News via Phys.org ↗</a></div>
         </div>

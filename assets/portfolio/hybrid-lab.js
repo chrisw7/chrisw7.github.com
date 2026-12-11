@@ -58,14 +58,14 @@
     // Story
     const body = el('div', 'lab-body');
     body.append(
-      el('p', 'lab-lede', 'When I joined Shideh Ameri’s group in 2019, my labmates and I helped equip a nearly empty lab. We had to figure out how to make our devices with the cleanroom tools available in Kingston.'),
-      el('p', 'lab-text', 'Later, as a NanoFabrication Kingston superuser, I helped students from other labs develop processes for their own devices.')
+      el('p', 'lab-lede', 'In 2019, I joined Shideh Ameri’s new research group at Queen’s and helped build our first lab.'),
+      el('p', 'lab-text', 'My labmates and I sourced equipment, set up instruments and developed fabrication processes around the tools available at NanoFabrication Kingston (NFK).'),
+      el('p', 'lab-text', 'Over the course of my degree, I became one of NFK’s most experienced users. I helped researchers from other groups troubleshoot their fabrication processes and served on the facility’s Technical Advisory Committee.')
     );
 
     const ledger = el('dl', 'lab-ledger');
     for (const [term, detail] of [
-      ['2021', 'Queen’s inaugural IBET Momentum Fellow, to study wearable health technology'],
-      ['NFK', 'Technical Advisory Committee member'],
+      ['2021', 'Queen’s inaugural IBET Momentum Fellow'],
       ['Teaching', 'Guest lectures in microfabrication and sensor fabrication']
     ]) {
       const row = el('div', 'lab-row');
